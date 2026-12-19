@@ -1,0 +1,155 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+	:root {
+		color-scheme: light;
+
+		/* Semantic surfaces/text - light */
+		--canvas: 255 255 255;
+		--parchment: 245 245 247;
+		--surface: 255 255 255;
+		--surface-2: 250 250 252;
+		--ink: 29 29 31;
+		--ink-muted: 110 110 115;
+		--ink-subtle: 134 134 139;
+		--hairline: 224 224 224;
+		--divider: 240 240 240;
+
+		/* Brand colors - synced with Tailwind theme (unchanged) */
+		--color-brand-primary: #14b8a6;
+		--color-brand-secondary: #f97316;
+		--color-brand-tertiary: #eab308;
+
+		/* Scrollbar */
+		--color-scrollbar-track: #f1f1f1;
+		--color-scrollbar-thumb: #e0e0e0;
+		--color-scrollbar-thumb-hover: #d3d3d3;
+	}
+
+	@media (prefers-color-scheme: dark) {
+		:root {
+			color-scheme: dark;
+
+			/* Semantic surfaces/text - dark */
+			--canvas: 0 0 0;
+			--parchment: 29 29 31;
+			--surface: 29 29 31;
+			--surface-2: 44 44 46;
+			--ink: 245 245 247;
+			--ink-muted: 161 161 166;
+			--ink-subtle: 134 134 139;
+			--hairline: 56 56 58;
+			--divider: 44 44 46;
+
+			/* Scrollbar */
+			--color-scrollbar-track: #1d1d1f;
+			--color-scrollbar-thumb: #3a3a3c;
+			--color-scrollbar-thumb-hover: #4a4a4c;
+		}
+	}
+
+	html {
+		scroll-behavior: smooth;
+		scroll-padding-top: 64px;
+		-webkit-text-size-adjust: 100%;
+	}
+
+	body {
+		@apply bg-canvas text-ink font-sans text-body antialiased;
+	}
+
+	::selection {
+		@apply bg-brand-primary text-white;
+	}
+}
+
+::-webkit-scrollbar {
+	width: 12px;
+}
+
+::-webkit-scrollbar-track {
+	background: var(--color-scrollbar-track);
+	border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+	background: var(--color-scrollbar-thumb);
+	border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+	background: var(--color-scrollbar-thumb-hover);
+}
+
+/* Prose reads from the semantic tokens so it follows light/dark mode. */
+.prose {
+	--tw-prose-body: rgb(var(--ink));
+	--tw-prose-headings: rgb(var(--ink));
+	--tw-prose-lead: rgb(var(--ink-muted));
+	--tw-prose-links: var(--color-brand-primary);
+	--tw-prose-bold: rgb(var(--ink));
+	--tw-prose-counters: rgb(var(--ink-muted));
+	--tw-prose-bullets: rgb(var(--ink-subtle));
+	--tw-prose-hr: rgb(var(--hairline));
+	--tw-prose-quotes: rgb(var(--ink));
+	--tw-prose-quote-borders: rgb(var(--hairline));
+	--tw-prose-captions: rgb(var(--ink-muted));
+	--tw-prose-code: rgb(var(--ink));
+	--tw-prose-pre-code: rgb(var(--ink));
+	--tw-prose-pre-bg: rgb(var(--parchment));
+	--tw-prose-th-borders: rgb(var(--hairline));
+	--tw-prose-td-borders: rgb(var(--divider));
+}
+
+/* Shiki emits both themes with defaultColor: false. */
+.shiki span {
+	color: var(--shiki-light);
+}
+
+@media (prefers-color-scheme: dark) {
+	.shiki span {
+		color: var(--shiki-dark);
+	}
+}
+
+.shiki {
+	overflow-wrap: break-word;
+	white-space: pre-wrap;
+	overflow: auto;
+}
+
+@layer utilities {
+	/* Press feedback happens on pointer-down, not on release. */
+	.press {
+		@apply transition-transform duration-150 ease-out active:scale-[0.97];
+	}
+}
+
+@keyframes page-in {
+	from {
+		opacity: 0;
+		transform: scale(0.985);
+	}
+	to {
+		opacity: 1;
+		transform: scale(1);
+	}
+}
+
+/* Keep feedback, drop the vestibular motion. */
+@media (prefers-reduced-motion: reduce) {
+	html {
+		scroll-behavior: auto;
+	}
+
+	*,
+	*::before,
+	*::after {
+		animation-duration: 0.01ms !important;
+		animation-iteration-count: 1 !important;
+		transition-duration: 0.01ms !important;
+		scroll-behavior: auto !important;
+	}
+}
