@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<url>
+<loc>https://sathirak.com/</loc>
+</url>
+<url>
+<loc>https://sathirak.com/work/</loc>
+</url>
+<url>
+<loc>https://sathirak.com/about/</loc>
+</url>
+<url>
+<loc>https://sathirak.com/blog/</loc>
+</url>
+<url>
+<loc>https://sathirak.com/blog/healthcheck-everything-using-pulsebridge/</loc>
+</url>
+<url>
+<loc>https://sathirak.com/blog/homelab-part-1-terraform/</loc>
+</url>
+<url>
+<loc>https://sathirak.com/blog/homelab-part-2-kubernetes/</loc>
+</url>
+<url>
+<loc>https://sathirak.com/blog/omarchy-a-linux-distro-by-dhh/</loc>
+</url>
+<url>
+<loc>https://sathirak.com/blog/trits-instead-of-bits/</loc>
+</url>
+</urlset>
