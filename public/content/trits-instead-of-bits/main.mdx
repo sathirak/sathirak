@@ -1,16 +1,15 @@
 export const metadata = {
-    slug: "trits-instead-of-bits",
-    title: "Trits, instead of Bits",
-    description: "Using ternary logic in computers instead of binary",
-    date: "2026-03-01",
+  slug: "trits-instead-of-bits",
+  title: "Trits, instead of Bits",
+  description: "Using ternary logic in computers instead of binary",
+  date: "2026-03-01",
 };
-
-import { Table, THead, TBody, TR, TH, TD } from "@/modules/mdx/inline/table";
 
 <Abstract>
 This experiment explores ternary computing through the implementation of a balanced ternary CPU emulator, the Eris BST-27i. By replacing binary logic with balanced ternary $\{-1, 0, 1\}$, we demonstrate that ternary architectures offer significant advantages in information density, dynamic range, and inherent support for signed integers without additional sign bits. We analyze the architectural implications of ternary systems, including register design, address space organization, and ALU implementation, and present a quantitative comparison with the RV32I RISC-V architecture.
 
 [https://github.com/sathirak/eris-bst-27i-emu](https://github.com/sathirak/eris-bst-27i-emu)
+
 </Abstract>
 
 Bits have been the foundation of computing since its inception. They're elegant in their simplicity: $0\text{V}$ for logical $0$ and $\sim3.3\text{V}$ for logical $1$. This binary representation propagates through wires, integrates into logical circuits, and operates within doped silicon. But what if we expanded to $3$, $4$, or even $5$ voltage levels instead of just $2$? What would fundamentally change?

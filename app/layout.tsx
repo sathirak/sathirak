@@ -1,60 +1,57 @@
-import { redHatMono, redHatText } from "@/modules/layout/fonts";
-import "./globals.css";
-import { Header } from "@/modules/layout/components/Header";
-import { Footer } from "@/modules/layout/components/Footer";
-import { GoogleTagManager } from "@next/third-parties/google";
 import type { Metadata } from "next";
 
+import { redHatMono, redHatText } from "./fonts";
+import { Footer } from "@/components/layout/Footer";
+import { Header } from "@/components/layout/Header";
+
+import "katex/dist/katex.min.css";
+import "./globals.css";
+
 export const metadata: Metadata = {
-	title: "Sathira's Grotto",
-	description: "A blog about software, systems, and ideas",
-	alternates: {
-		types: {
-			"application/rss+xml": "https://sathirak.com/feed.xml",
-		},
-	},
+  title: {
+    default: "Sathira",
+    template: "%s · Sathira",
+  },
+  description: "Systems engineering, HPC, and infrastructure. Student at SLIIT.",
+  icons: {
+    icon: [
+      {
+        url: "/favicon/favicon-96x96.png",
+        type: "image/png",
+        sizes: "96x96",
+      },
+      {
+        url: "/favicon/favicon.svg",
+        type: "image/svg+xml",
+      },
+    ],
+    shortcut: "/favicon/favicon.ico",
+    apple: {
+      url: "/favicon/apple-touch-icon.png",
+      sizes: "180x180",
+    },
+  },
+  manifest: "/favicon/site.webmanifest",
 };
 
-export default function RootLayout({
-	children,
-}: Readonly<{
-	children: React.ReactNode;
-}>) {
-	return (
-		<html lang="en">
-			<head>
-				<link
-					rel="icon"
-					type="image/png"
-					href="/favicon/favicon-96x96.png"
-					sizes="96x96"
-				/>
-				<link rel="shortcut icon" href="/favicon/favicon.ico" />
-				<link
-					rel="apple-touch-icon"
-					sizes="180x180"
-					href="/favicon/apple-touch-icon.png"
-				/>
-				<link rel="manifest" href="/favicon/site.webmanifest" />
-				<link
-					rel="stylesheet"
-					href="https://cdn.jsdelivr.net/npm/katex@0.16.33/dist/katex.min.css"
-				/>
-				<link
-					rel="alternate"
-					type="application/rss+xml"
-					title="Sathira's Grotto"
-					href="/feed.xml"
-				/>
-			</head>
-			<GoogleTagManager gtmId="G-EVEP2QMLHF" />
-			<body
-				className={`${redHatText.className} flex min-h-screen w-full flex-col`}
-			>
-				<Header />
-				<div className="flex-grow">{children}</div>
-				<Footer />
-			</body>
-		</html>
-	);
+export default function RootLayout({ children }: LayoutProps<"/">) {
+  return (
+    <html lang="en" className={`${redHatText.variable} ${redHatMono.variable}`}>
+      <head>
+        <meta name="apple-mobile-web-app-title" content="Sathira" />
+      </head>
+      <body className={redHatText.className}>
+        <div className="shell">
+          <a className="skip-link" href="#content">
+            Skip to content
+          </a>
+          <Header />
+          <main id="content" className="site-main">
+            {children}
+          </main>
+          <Footer />
+        </div>
+      </body>
+    </html>
+  );
 }

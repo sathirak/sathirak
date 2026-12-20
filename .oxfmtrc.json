@@ -1,0 +1,12 @@
+{
+  "$schema": "./node_modules/oxfmt/configuration_schema.json",
+  "ignorePatterns": [
+    "node_modules/**",
+    ".next/**",
+    "out/**",
+    "package-lock.json",
+    "flake.lock",
+    ".agents/**",
+    ".grok/skills/**"
+  ]
+}
